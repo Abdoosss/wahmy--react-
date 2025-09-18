@@ -1,0 +1,201 @@
+@import "tailwindcss";
+@import "swiper/css";
+@import "swiper/css/navigation";
+@import "swiper/css/pagination";
+
+/* CSS Variables for consistent theming */
+:root {
+  --brand-brown: #b91c1c;
+  /* red-700 */
+  --brand-brown-light: #dc2626;
+  /* red-600 */
+  --brand-brown-dark: #991b1b;
+  /* red-800 */
+  --brand-cream: #fef3c7;
+  /* amber-100 */
+  --brand-cream-dark: #fde68a;
+  /* amber-200 */
+  
+  /* Light mode colors */
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8fafc;
+  --bg-tertiary: #f1f5f9;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-tertiary: #64748b;
+  --border-primary: #e2e8f0;
+  --border-secondary: #cbd5e1;
+  --shadow-color: rgba(0, 0, 0, 0.1);
+}
+
+/* Dark mode colors */
+.dark {
+  --bg-primary: #0f172a;
+  --bg-secondary: #1e293b;
+  --bg-tertiary: #334155;
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-tertiary: #94a3b8;
+  --border-primary: #334155;
+  --border-secondary: #475569;
+  --shadow-color: rgba(0, 0, 0, 0.3);
+}
+
+/* Make the custom pagination live outside the slide flow */
+.hero-pagination {
+  position: static;
+  /* no absolute overlay on mobile */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  /* space below content */
+}
+
+/* Keep Swiper's bullet visuals */
+.hero-pagination .swiper-pagination-bullet {
+  opacity: 0.5;
+}
+
+.hero-pagination .swiper-pagination-bullet-active {
+  opacity: 1;
+}
+
+/* On md+ (vertical), move bullets to right middle */
+@media (min-width: 768px) {
+  .hero-pagination {
+    position: absolute;
+    right: 12px;
+    left: auto;
+    top: 50%;
+    bottom: auto;
+    transform: translateY(-50%);
+    width: auto;
+    margin: 0;
+    /* no extra gap */
+    flex-direction: column;
+    /* vertical dots */
+    gap: 8px;
+  }
+}
+
+
+/* FULL-BLEED: يخلي السيكشن يطلع بره أي container */
+.full-bleed {
+  width: 100vw;
+  position: relative;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+}
+
+/* مسار الماركيه: صف واحد، يبدأ من اليمين ويجري لليسار بلا نهاية */
+@layer utilities {
+
+  /* بنحرك النص من 0% إلى -50% لأننا ضاعفنا العناصر (صف واحد طويل 2x) */
+  @keyframes marquee-left {
+    0% {
+      transform: translateX(0);
+    }
+
+    /* يبدأ من اليسار الفعلي، مش النص */
+    100% {
+      transform: translateX(-50%);
+    }
+
+    /* أول نص يخرج شمال، والنسخة تكمّل من اليمين */
+  }
+
+  .marquee-track {
+    display: flex;
+    gap: 2.5rem;
+    /* gap-10 */
+    padding-right: 2.5rem;
+    /* pr-10 */
+    white-space: nowrap;
+    width: max-content;
+    /* يمنع التوسيط */
+    animation: marquee-left 18s linear infinite;
+    will-change: transform;
+  }
+}
+
+/* اختياري: قلّل الحركة لو المستخدم مقلل الأنيميشن */
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
+
+
+@layer utilities {
+  .full-bleed {
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+  }
+
+  @keyframes marquee-left {
+    0% {
+      transform: translateX(0);
+    }
+
+    100% {
+      transform: translateX(-50%);
+    }
+
+    /* لإننا مكررين العناصر */
+  }
+
+  .animate-marquee-left {
+    animation: marquee-left 18s linear infinite;
+    will-change: transform;
+  }
+}
+
+/* Language Support - Keep LTR layout for both languages */
+
+/* Dark mode utility classes */
+@layer utilities {
+  .bg-theme-primary {
+    background-color: var(--bg-primary);
+  }
+  
+  .bg-theme-secondary {
+    background-color: var(--bg-secondary);
+  }
+  
+  .bg-theme-tertiary {
+    background-color: var(--bg-tertiary);
+  }
+  
+  .text-theme-primary {
+    color: var(--text-primary);
+  }
+  
+  .text-theme-secondary {
+    color: var(--text-secondary);
+  }
+  
+  .text-theme-tertiary {
+    color: var(--text-tertiary);
+  }
+  
+  .border-theme-primary {
+    border-color: var(--border-primary);
+  }
+  
+  .border-theme-secondary {
+    border-color: var(--border-secondary);
+  }
+  
+  .shadow-theme {
+    box-shadow: 0 1px 3px 0 var(--shadow-color), 0 1px 2px 0 var(--shadow-color);
+  }
+}
+
